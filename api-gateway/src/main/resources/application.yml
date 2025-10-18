@@ -1,0 +1,97 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    config:
+      enabled: false
+      import-check:
+        enabled: false
+
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+          lower-case-service-id: true
+
+      httpclient:
+        connect-timeout: 5000
+        response-timeout: 10s
+
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+
+        - id: student-service
+          uri: lb://student-service
+          predicates:
+            - Path=/api/student/**
+          filters:
+            - StripPrefix=1
+
+        - id: teacher-service
+          uri: lb://teacher-service
+          predicates:
+            - Path=/api/teacher/**
+          filters:
+            - StripPrefix=1
+
+        - id: subject-service
+          uri: lb://subject-service
+          predicates:
+            - Path=/api/subject/**
+          filters:
+            - StripPrefix=1
+
+        - id: grade-service
+          uri: lb://grade-service
+          predicates:
+            - Path=/api/grade/**
+          filters:
+            - StripPrefix=1
+
+        - id: classroom-service
+          uri: lb://classroom-service
+          predicates:
+            - Path=/api/classroom/**
+          filters:
+            - StripPrefix=1
+
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowed-headers: "*"
+            allow-credentials: false
+
+jwt:
+  secret: "MyUltraStrongJwtSecretKey2025_ABC123456789!!!"
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.web: DEBUG

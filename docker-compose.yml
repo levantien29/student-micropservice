@@ -1,0 +1,132 @@
+# version: '3.8'
+
+# services:
+#   mysql-db:
+#     image: mysql:8.0
+#     container_name: mysql-db
+#     environment:
+#       MYSQL_ROOT_PASSWORD: levantien29
+#     ports:
+#       - "3306s :3306"
+#     volumes:
+#       - mysql_data:/var/lib/mysql
+#       - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+#     networks:
+#       - micro-net
+#     healthcheck:
+#       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-plevantien29"]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 10
+#     restart: always
+
+#   discovery-service:
+#     build: ./discovery-service
+#     container_name: discovery-service
+#     ports:
+#       - "8761:8761"
+#     networks:
+#       - micro-net
+#     restart: always
+
+#   api-gateway:
+#     build: ./api-gateway
+#     container_name: api-gateway
+#     ports:
+#       - "8080:8080"
+#     depends_on:
+#       - discovery-service
+#     networks:
+#       - micro-net
+#     restart: always
+
+#   auth-service:
+#     build: ./auth-service
+#     container_name: auth-service
+#     ports:
+#       - "8082:8082"
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#       discovery-service:
+#         condition: service_started
+#     networks:
+#       - micro-net
+#     restart: always
+
+#   student-service:
+#     build: ./student-service
+#     container_name: student-service
+#     ports:
+#       - "8083:8083"
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#       discovery-service:
+#         condition: service_started
+#     networks:
+#       - micro-net
+#     restart: always
+
+#   teacher-service:
+#     build: ./teacher-service
+#     container_name: teacher-service
+#     ports:
+#       - "8086:8086"
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#       discovery-service:
+#         condition: service_started
+#     networks:
+#       - micro-net
+#     restart: always
+
+#   classroom-service:
+#     build: ./classroom-service
+#     container_name: classroom-service
+#     ports:
+#       - "8081:8081"
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#       discovery-service:
+#         condition: service_started
+#     networks:
+#       - micro-net
+#     restart: always
+
+#   grade-service:
+#     build: ./grade-service
+#     container_name: grade-service
+#     ports:
+#       - "8084:8084"
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#       discovery-service:
+#         condition: service_started
+#     networks:
+#       - micro-net
+#     restart: always
+
+#   subject-service:
+#     build: ./subject-service
+#     container_name: subject-service
+#     ports:
+#       - "8085:8085"
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#       discovery-service:
+#         condition: service_started
+#     networks:
+#       - micro-net
+#     restart: always
+
+# volumes:
+#   mysql_data:
+
+# networks:
+#   micro-net:
+#     driver: bridge
